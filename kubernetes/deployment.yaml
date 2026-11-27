@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: capstone-app
+  name: capstone-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: capstone-app
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: capstone-app
+    spec:
+      containers:
+      - image: devops-capstone-app:v1
+        name: devops-capstone-app
+        ports:
+        - containerPort: 3000
+        resources: {}
+status: {}

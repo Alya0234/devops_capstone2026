@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: capstone-blue
+  name: capstone-blue
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: capstone-blue
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: capstone-blue
+    spec:
+      containers:
+      - image: devops-capstone-app:v1
+        name: devops-capstone-app
+        resources: {}
+status: {}
