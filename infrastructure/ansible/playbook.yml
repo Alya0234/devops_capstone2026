@@ -1,0 +1,9 @@
+---
+- name: Configure DevOps Capstone application
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Create configuration verification file
+      ansible.builtin.copy:
+        dest: /tmp/capstone-ansible-config.txt
+        content: "Configuration managed successfully by Ansible"

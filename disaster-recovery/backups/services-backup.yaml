@@ -1,0 +1,155 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-11-26T18:20:36Z"
+    labels:
+      app: capstone-app
+    name: capstone-app
+    namespace: default
+    resourceVersion: "51824"
+    uid: 1045f20d-4c92-4b1f-8c62-927e59b1d8d2
+  spec:
+    clusterIP: 10.97.42.133
+    clusterIPs:
+    - 10.97.42.133
+    externalTrafficPolicy: Cluster
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - nodePort: 31552
+      port: 3000
+      protocol: TCP
+      targetPort: 3000
+    selector:
+      app: capstone-app
+    sessionAffinity: None
+    type: NodePort
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-11-26T18:52:30Z"
+    labels:
+      app: capstone-blue
+    name: capstone-bg-service
+    namespace: default
+    resourceVersion: "55116"
+    uid: 1d7b34b8-b3df-4f7c-85b7-3668230f7eb0
+  spec:
+    clusterIP: 10.99.6.115
+    clusterIPs:
+    - 10.99.6.115
+    externalTrafficPolicy: Cluster
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - nodePort: 31137
+      port: 3000
+      protocol: TCP
+      targetPort: 3000
+    selector:
+      app: capstone-blue
+    sessionAffinity: None
+    type: NodePort
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"capstone-canary-service","namespace":"default"},"spec":{"ports":[{"port":3000,"targetPort":3000}],"selector":{"app":"capstone-canary"},"type":"NodePort"}}
+    creationTimestamp: "2026-11-26T20:22:46Z"
+    name: capstone-canary-service
+    namespace: default
+    resourceVersion: "58301"
+    uid: 6de1981e-a9f8-4542-86e4-0bbc283a3698
+  spec:
+    clusterIP: 10.110.93.126
+    clusterIPs:
+    - 10.110.93.126
+    externalTrafficPolicy: Cluster
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - nodePort: 31144
+      port: 3000
+      protocol: TCP
+      targetPort: 3000
+    selector:
+      app: capstone-canary
+    sessionAffinity: None
+    type: NodePort
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-11-19T16:18:01Z"
+    labels:
+      component: apiserver
+      provider: kubernetes
+    name: kubernetes
+    namespace: default
+    resourceVersion: "256"
+    uid: 9825abd1-d044-47f5-93e4-f237fbe0179b
+  spec:
+    clusterIP: 10.96.0.1
+    clusterIPs:
+    - 10.96.0.1
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: https
+      port: 443
+      protocol: TCP
+      targetPort: 8443
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"kubernetes-lab-service","namespace":"default"},"spec":{"ports":[{"nodePort":30080,"port":80,"protocol":"TCP","targetPort":80}],"selector":{"app":"kubernetes-lab"},"type":"NodePort"}}
+    creationTimestamp: "2026-11-19T16:24:06Z"
+    name: kubernetes-lab-service
+    namespace: default
+    resourceVersion: "796"
+    uid: 165d62e2-296d-40f6-995f-f1f4834803d0
+  spec:
+    clusterIP: 10.104.40.245
+    clusterIPs:
+    - 10.104.40.245
+    externalTrafficPolicy: Cluster
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - nodePort: 30080
+      port: 80
+      protocol: TCP
+      targetPort: 80
+    selector:
+      app: kubernetes-lab
+    sessionAffinity: None
+    type: NodePort
+  status:
+    loadBalancer: {}
+kind: List
+metadata:
+  resourceVersion: ""

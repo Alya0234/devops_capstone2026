@@ -1,0 +1,39 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  data:
+    ca.crt: |
+      -----BEGIN CERTIFICATE-----
+      MIIDBjCCAe6gAwIBAgIBATANBgkqhkiG9w0BAQsFADAVMRMwEQYDVQQDEwptaW5p
+      a3ViZUNBMB4XDTI2MTExODE2MTc0MVoXDTM2MTExNjE2MTc0MVowFTETMBEGA1UE
+      AxMKbWluaWt1YmVDQTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMYr
+      Ep+CswtvN04+BYf4kfUNqpDQzzfPWTIAwiOJ7PHbixK3zZgvzVa/g16Yiz96VH9r
+      /aoa84vKcf8WrETleY3RvMfH9dP4LErG27Jji92M7pXa16GGj0PeX4lxnrWgQWqH
+      TznZjX/um9yNwohJiFV9ixfinIxAGYDnU4+a2bWAk9eAgdY2fMRvjmiZSuxvnfT2
+      D705DcFM0iXnDBkii9M++ch+KXrGrfvBBllTLl4xlpWnwF/dx5C9N8yz5u4Ljvqz
+      nDShxzZacWRyHMF1sg+ZkhhxIVSJ6v6oCC/tr2AzE7lCBAY+tln3TuxEwBQwrtDh
+      J6vO+NY71pKWQWnAtZkCAwEAAaNhMF8wDgYDVR0PAQH/BAQDAgKkMB0GA1UdJQQW
+      MBQGCCsGAQUFBwMCBggrBgEFBQcDATAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQW
+      BBRZHhQxaxEsq4C0kFcS7RwGI6fc7TANBgkqhkiG9w0BAQsFAAOCAQEAoteyObF6
+      X7lLW4/2bBgrGTbL/vsTJAruHEnVAa384hnRviEBAK/PoWtPmz2PR2rkbe8s11ia
+      t6zV9kd1BT5h1ZroVVkwlF3OO3yk+tqD4NOA/MHGVvkE5LTI/0K5K+u3++P4bnKO
+      64Sna4sdCd7E156EpNWuDek0gL1cDMyjemHKrI0CbjFLVFFzNayTesrQ4CBqmJJQ
+      hQtj6V9yX5PEVKE54EDqfWYTBKyjpTqLkFyT2HvO0m3NsNlOCMtJCdKnCneFYegf
+      6GwOSw5g7SRRIdbkcLp4YFJrCOTx5ISVvdfgpbgTWmhtf43xKB+RcF1uCNe8S0PZ
+      4JZINqHmPLUxJA==
+      -----END CERTIFICATE-----
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubernetes.io/description: Contains a CA bundle that can be used to verify the
+        kube-apiserver when using internal endpoints such as the internal service
+        IP or kubernetes.default.svc. No other usage is guaranteed across distributions
+        of Kubernetes clusters.
+    creationTimestamp: "2026-11-19T16:18:09Z"
+    name: kube-root-ca.crt
+    namespace: default
+    resourceVersion: "363"
+    uid: 90daa564-64ba-4522-b9d3-5ac5ead6f1af
+kind: List
+metadata:
+  resourceVersion: ""
